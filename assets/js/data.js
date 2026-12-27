@@ -19,7 +19,15 @@ window.SITE = {
   instagram: "https://instagram.com/art_bhagyashree",
   youtube: "https://www.youtube.com/@artbhagyashree2",
   tagline: "Transforming Floors Into Stories",
-  positioning: "Rangoli Artist | Art Bhagyashree Studio",
+  positioning: "Artist · Painter · Portrait Rangoli Artist | Art Bhagyashree Studio",
+  roles: [
+    "Painter",
+    "Portrait Rangoli Artist",
+    "Traditional Rangoli Artist",
+    "Realistic Portrait Artist",
+    "Canvas Painting",
+    "Large-scale Thematic Artwork"
+  ],
   /* verified social figures from portfolio PDF */
   stats: [
     { num: "2", label: "World Records" },
@@ -27,6 +35,33 @@ window.SITE = {
     { num: "330K+", label: "Instagram Family" },
     { num: "384K+", label: "YouTube Family" }
   ]
+};
+
+/* ---------- Official artist profile (supplied artist statement — authoritative) ---------- */
+window.ABOUT = {
+  name: "Bhagyashree Deshpande",
+  studio: "Art Bhagyashree Studio",
+  roles: [
+    "Painter",
+    "Portrait Rangoli Artist",
+    "Traditional Rangoli Artist",
+    "Realistic Portrait Artist",
+    "Canvas Painting",
+    "Large-scale Thematic Artwork"
+  ],
+  journey: [
+    "Art has been a part of my life since my school days, inspired by my grandmother and my early love for drawing, colours and creativity. What began as a childhood passion gradually became my purpose and profession. With a formal education in Applied Art, I developed a deeper understanding of visual expression, composition and design.",
+    "Today, I am a painter and portrait Rangoli artist, exploring different artistic forms through canvas paintings, realistic portraits, traditional Rangoli and large-scale thematic artworks.",
+    "I love experimenting with ideas, techniques and visual expressions. Travelling, exploring different cultures and experiencing new places continually inspire me to learn, create and see art from new perspectives."
+  ],
+  philosophy: "I believe art is a powerful way to express thoughts, emotions and stories beyond words. For me, every artwork has something to say. I love blending traditional Indian art with contemporary ideas, creating something meaningful, unique and engaging.",
+  vision: [
+    "My vision is to take Indian traditional art beyond the thresholds of our homes and introduce it to the world through creative and innovative expressions. I aspire to transform traditional Rangoli patterns into artistic experiences and showcase the richness of Indian culture at international festivals, public spaces and platforms across the world.",
+    "I believe traditions should not only be preserved but also reimagined and shared with the world."
+  ],
+  happiness: "For me, art is more than colours and creations. It is about expressing emotions, connecting people, inspiring minds and bringing smiles. Through every creation, my intention is simple: to express, inspire and spread happiness through art.",
+  signature: "Bhagyashree Deshpande",
+  signatureStudio: "Art Bhagyashree Studio"
 };
 
 /* ---------- Achievements (verified — portfolio PDF) ---------- */
@@ -114,30 +149,35 @@ window.WORKSHOP_GALLERY = [
   "assets/img/full/photo-output_19.webp"
 ];
 
-/* ---------- Lake Colours product ---------- */
+/* ---------- Lake Colours product (official spec: 9 shades · 50g each · 450g net) ----------
+   PRICE NOTE: the final selling price is NOT confirmed. `price` is intentionally
+   null and kept configurable — do not invent a number. The UI shows an enquiry CTA
+   while `price` is null and automatically shows a price once it is confirmed. */
 window.LAKE = {
   id: "lake-colours-set",
   name: "Lake Colours",
-  tagline: "Rangoli Pigment Set — 9 shades · 100g each",
-  price: 1000, /* INR per complete set */
-  priceLabel: "\u20B91000",
-  includes: "9 pigment pouches \u00D7 100g = 1 complete set",
+  tagline: "Rangoli Pigment Set — 9 shades · 50g each",
+  price: null,                 /* INR per set — NOT confirmed; keep configurable */
+  priceLabel: null,
+  quantityPerShade: "50g",
+  netWeight: "450g",
+  includes: "9 pigment pouches × 50g = 450g net",
   verifiedFacts: [
-    "9 colour pouches, 100 grams each",
-    "One complete set: 9 pouches \u00D7 100g",
-    "Price: \u20B91,000 per set"
+    "9 shades, 50 grams each",
+    "Net weight: 450 grams",
+    "Colours: Yellow, Orange, Red, Pink, Violet, Sky Blue, Dark Blue, Green, Black"
   ],
-  /* Shade names are PLACEHOLDERS — real names to be confirmed. */
+  /* Official shade list — do not rename or replace */
   shades: [
-    { id: "shade-01", name: "Shade 01", hex: "#882221", note: "Deep burgundy pigment" },
-    { id: "shade-02", name: "Shade 02", hex: "#d19a2a", note: "Golden ochre pigment" },
-    { id: "shade-03", name: "Shade 03", hex: "#c1432e", note: "Warm vermilion pigment" },
-    { id: "shade-04", name: "Shade 04", hex: "#2e6e4e", note: "Forest green pigment" },
-    { id: "shade-05", name: "Shade 05", hex: "#1f5f7a", note: "Deep teal pigment" },
-    { id: "shade-06", name: "Shade 06", hex: "#8a4f9e", note: "Royal violet pigment" },
-    { id: "shade-07", name: "Shade 07", hex: "#e07b9b", note: "Rose pink pigment" },
-    { id: "shade-08", name: "Shade 08", hex: "#f4eee4", note: "Cream white pigment" },
-    { id: "shade-09", name: "Shade 09", hex: "#4b341a", note: "Deep brown pigment" }
+    { id: "shade-01", name: "Yellow",   hex: "#F7C600", ink: "#2e0206" },
+    { id: "shade-02", name: "Orange",   hex: "#F47B20", ink: "#2e0206" },
+    { id: "shade-03", name: "Red",      hex: "#D21F3C", ink: "#ffffff" },
+    { id: "shade-04", name: "Pink",     hex: "#E84A8A", ink: "#ffffff" },
+    { id: "shade-05", name: "Violet",   hex: "#7B3FBF", ink: "#ffffff" },
+    { id: "shade-06", name: "Sky Blue", hex: "#4DB8E8", ink: "#2e0206" },
+    { id: "shade-07", name: "Dark Blue",hex: "#1B3F8F", ink: "#ffffff" },
+    { id: "shade-08", name: "Green",    hex: "#2E9E5B", ink: "#ffffff" },
+    { id: "shade-09", name: "Black",    hex: "#1A1A1A", ink: "#ffffff" }
   ],
   howTo: [
     { n: "01", t: "Choose your base", d: "Spread white rangoli powder (not included) on a clean, dry surface." },

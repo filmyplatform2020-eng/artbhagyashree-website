@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial — Art Bhagyashree Studio</title>
   <meta name="description" content="Rangoli masterclass details by Bhagyashree Deshpande.">
+  <link rel="canonical" href="https://artbhagyashreestudio.com/tutorial.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Art Bhagyashree Studio">
+  <meta property="og:title" content="Tutorial — Art Bhagyashree Studio">
+  <meta property="og:description" content="Rangoli masterclass details by Bhagyashree Deshpande.">
+  <meta property="og:url" content="https://artbhagyashreestudio.com/tutorial.html">
+  <meta property="og:image" content="https://artbhagyashreestudio.com/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tutorial — Art Bhagyashree Studio">
+  <meta name="twitter:description" content="Rangoli masterclass details by Bhagyashree Deshpande.">
+  <meta name="twitter:image" content="https://artbhagyashreestudio.com/assets/img/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
@@ -80,14 +91,14 @@
         '<section class="commerce-section">' +
           '<div class="container">' +
             '<div class="commerce-card">' +
-              '<div class="tag-title" style="grid-row-gap:var(--sp-regular)"><span class="tag-line"></span><span class="tag-text">What you will learn</span></div>' +
+              '' +
               '<h2 class="section-heading" style="font-size:32px;margin-bottom:var(--sp-regular)">Course Lessons</h2>' +
               '<div class="lesson-list">' + lessons + '</div>' +
             '</div>' +
           '</div>' +
         '</section>';
 
-      var notify = page.querySelector('#notify, #buy');
+      var notify = page.querySelector('a[href="#notify"], a[href="#buy"]');
       if (notify) notify.addEventListener("click", function (e) {
         e.preventDefault();
         if (soon) ABS.toast("You're on the list — we'll email you at launch.");

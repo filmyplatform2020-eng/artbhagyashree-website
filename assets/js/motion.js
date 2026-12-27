@@ -19,7 +19,7 @@
   function heroReveal() {
     var hero = document.querySelector('.hero-content-wrapper');
     if (!hero) return;
-    var items = hero.querySelectorAll('.tag-title, h1, .hero-sub, .hero-actions .primary-button');
+    var items = hero.querySelectorAll('h1, .hero-sub, .hero-roles, .hero-actions .primary-button');
     if (!items.length) return;
     var tl = gsap.timeline();
     items.forEach(function (el, i) {

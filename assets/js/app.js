@@ -172,13 +172,15 @@
     { t: "My Learning", h: "my-learning.html" }
   ];
 
-  /* Official logo: the approved transparent PNG (BHAGYA.png) lives untouched at
-     assets/img/brand/BHAGYA.png. bhagya-logo.png is a proportionally downscaled
-     copy (170x160, same aspect ratio, alpha intact) used in the header so the
-     1 MB master is never shipped to every page load. */
-  const LOGO_SRC = "assets/img/brand/bhagya-logo.png";
-  const LOGO_ALT = "ART BHAGYASHREE STUDIO";
-  const LOGO_WITH_WORDMARK = true; /* logo mark + brand name beside it */
+  /* Official Art Bhagyashree Studio logo (supplied lockup).
+     Master (2640x2782 PNG) is kept untouched at
+     assets/img/brand/Art_Bhagyashree_Studio_Final.png.
+     logo.png is a proportionally downscaled web rendition (380x400) — the
+     full lockup already contains the "Art Bhagyashree Studio" wordmark, so no
+     extra wordmark is appended beside it. */
+  const LOGO_SRC = "assets/img/brand/logo.png";
+  const LOGO_ALT = "Art Bhagyashree Studio";
+  const LOGO_WITH_WORDMARK = false; /* full lockup logo already includes the wordmark */
 
   const FOOTER_LINKS = [
     { col: "Studio", links: [
@@ -211,7 +213,7 @@
 
     const wordmark = '<span class="logo-wordmark">' + esc(SITE.brand) + ' <span class="brand-script">Studio</span></span>';
     const logoInner = LOGO_SRC
-      ? '<img class="logo-mark" src="' + LOGO_SRC + '" alt="' + esc(LOGO_ALT) + '" width="170" height="160" decoding="async">' +
+      ? '<img class="logo-mark" src="' + LOGO_SRC + '" alt="' + esc(LOGO_ALT) + '" width="380" height="400" decoding="async">' +
         (LOGO_WITH_WORDMARK ? wordmark : '')
       : '<span class="site-logo">' + esc(SITE.brand) + ' <span class="brand-script">Studio</span></span>';
 
@@ -254,7 +256,6 @@
         '<div class="menu-content-wrapper" id="menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">' +
           '<button class="menu-close" id="menu-close" type="button" aria-label="Close menu">' + ICONS.close + '</button>' +
           '<div class="menu-head">' +
-            '<div class="tag-title"><span class="tag-line"></span><span class="tag-text">Menu</span></div>' +
             '<div class="menu-title" style="margin-top:10px">Explore the Studio</div>' +
           '</div>' +
           '<ul class="menu-items">' +
@@ -298,7 +299,6 @@
           '<div class="footer-content-wrapper">' +
             '<div class="footer-top-content">' +
               '<div class="footer-title-pg">' +
-                '<div class="tag-title"><span class="tag-line"></span><span class="tag-text">Newsletter</span></div>' +
                 '<div class="footer-title" style="margin-top:8px">Get the Latest Art Updates</div>' +
                 '<p class="footer-pg">Subscribe to receive updates on new artwork, tutorials and studio news.</p>' +
               '</div>' +
@@ -314,8 +314,7 @@
             '<div class="footer-bottom-content">' +
               '<div class="footer-logo-paragraph">' +
                 '<a class="footer-logo" href="index.html" aria-label="' + esc(LOGO_ALT) + ' — home">' +
-                  (LOGO_SRC ? '<img class="footer-logo-mark" src="' + LOGO_SRC + '" alt="" width="170" height="160" loading="lazy" decoding="async">' : '') +
-                  '<span class="site-logo" style="font-size:26px">' + esc(SITE.brand) + ' <span class="brand-script">Studio</span></span>' +
+                  (LOGO_SRC ? '<img class="footer-logo-mark" src="' + LOGO_SRC + '" alt="' + esc(LOGO_ALT) + '" width="380" height="400" loading="lazy" decoding="async">' : '<span class="site-logo" style="font-size:26px">' + esc(SITE.brand) + ' <span class="brand-script">Studio</span></span>') +
                 '</a>' +
                 '<p class="footer-logo-pg">' + esc(SITE.tagline) + '. Indian folk art, large-format installations and Rangoli education from ' + esc(SITE.location) + '.</p>' +
               '</div>' +
