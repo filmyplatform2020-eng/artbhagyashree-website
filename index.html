@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
@@ -192,12 +193,12 @@
     <!-- 9 · CTA -->
     <section class="cta-section">
       <div class="cta-image-wrapper">
-        <div class="cta-image cta-left-image-01"><img src="assets/img/full/photo-output_258.webp" alt=""></div>
-        <div class="cta-image cta-right-image-01"><img src="assets/img/full/photo-output_86.webp" alt=""></div>
-        <div class="cta-image cta-left-image-02"><img src="assets/img/full/photo-output_280.webp" alt=""></div>
-        <div class="cta-image cta-right-image-02"><img src="assets/img/full/photo-output_246.webp" alt=""></div>
-        <div class="cta-image cta-left-image-03"><img src="assets/img/full/photo-output_283.webp" alt=""></div>
-        <div class="cta-image cta-right-image-03"><img src="assets/img/full/photo-output_275.webp" alt=""></div>
+        <div class="cta-image cta-left-image-01"><picture><source type="image/avif" srcset="assets/img/full/photo-output_258.avif"><img src="assets/img/full/photo-output_258.webp"  decoding="async"></picture></div>
+        <div class="cta-image cta-right-image-01"><picture><source type="image/avif" srcset="assets/img/full/photo-output_86.avif"><img src="assets/img/full/photo-output_86.webp"  decoding="async"></picture></div>
+        <div class="cta-image cta-left-image-02"><picture><source type="image/avif" srcset="assets/img/full/photo-output_280.avif"><img src="assets/img/full/photo-output_280.webp"  decoding="async"></picture></div>
+        <div class="cta-image cta-right-image-02"><picture><source type="image/avif" srcset="assets/img/full/photo-output_246.avif"><img src="assets/img/full/photo-output_246.webp"  decoding="async"></picture></div>
+        <div class="cta-image cta-left-image-03"><picture><source type="image/avif" srcset="assets/img/full/photo-output_283.avif"><img src="assets/img/full/photo-output_283.webp"  decoding="async"></picture></div>
+        <div class="cta-image cta-right-image-03"><picture><source type="image/avif" srcset="assets/img/full/photo-output_275.avif"><img src="assets/img/full/photo-output_275.webp"  decoding="async"></picture></div>
       </div>
       <div class="cta-content-wrapper">
         <div class="cta-title">
@@ -245,7 +246,7 @@
       function featuredCard(c, itemClass) {
         return '<div class="' + itemClass + '">' +
           '<a class="exhibition-card reveal" href="' + c.href + '">' +
-            '<div class="exhibition-image-wrapper"><img src="' + c.img + '" alt="' + c.title + ' collection" loading="lazy"></div>' +
+            '<div class="exhibition-image-wrapper">' + ABS.pic(c.img, c.title + " collection", null, "lazy") + '</div>' +
             '<div class="exhibition-card-bottom-content">' +
               '<div class="exhibition-card-tag-date"><span class="exhibition-tag-text">' + c.title + '</span><span class="exhibition-card-date">' + c.sub + '</span></div>' +
               '<div class="exhibitions-card-title">' + c.title + '</div>' +
@@ -313,7 +314,7 @@
       /* world records */
       document.getElementById("world-records").innerHTML = WORLD_RECORDS.map(function (r, i) {
         return '<div class="world-record-card reveal">' +
-          '<div class="world-record-image"><img src="' + r.img + '" alt="' + r.title + '" loading="lazy"></div>' +
+          '<div class="world-record-image">' + ABS.pic(r.img, r.title, null, "lazy") + '</div>' +
           '<div class="world-record-body">' +
             '<div class="world-record-num">0' + (i + 1) + '</div>' +
             '<div class="world-record-title">' + r.title + '</div>' +

@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
@@ -71,7 +72,7 @@
         var pct = Math.round((done / t.lessons) * 100);
         return '<div class="commerce-card">' +
           '<div style="display:flex;grid-column-gap:var(--sp-regular);align-items:center;flex-wrap:wrap">' +
-            '<div class="cart-line-img" style="width:120px;height:96px"><img src="' + t.cover + '" alt=""></div>' +
+            '<div class="cart-line-img" style="width:120px;height:96px">' + ABS.pic(t.cover, null, null, null) + '</div>' +
             '<div style="flex:1;min-width:200px">' +
               '<div class="cart-line-name">' + t.title + '</div>' +
               '<div class="cart-line-sub">' + done + ' / ' + t.lessons + ' lessons completed</div>' +

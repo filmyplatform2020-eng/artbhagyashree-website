@@ -18,6 +18,7 @@ data/
 
 # assets/img/full: ship ONLY the images the site actually references
 assets/img/full/*
+!assets/img/full/*.avif
 !assets/img/full/photo-output_106.webp
 !assets/img/full/photo-output_107.webp
 !assets/img/full/photo-output_108.webp
@@ -79,3 +80,8 @@ assets/img/full/*
 !assets/img/full/photo-output_86.webp
 !assets/img/full/photo-output_87.webp
 !assets/img/full/photo-output_89.webp
+
+# Unreferenced master/source brand assets (kept locally, not shipped to Pages)
+assets/img/brand/Art_Bhagyashree_Studio_Final.png
+assets/img/brand/BHAGYA.png
+assets/img/brand/bhagya-logo.png

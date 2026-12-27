@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
@@ -102,6 +103,23 @@
         </form>
       </div>
     </section>
+
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card reveal">
+          <h2 class="section-heading">Get the Latest Art Updates</h2>
+          <p class="footer-pg" style="margin-top:var(--sp-sm)">Subscribe to receive updates on new artwork, tutorials and studio news.</p>
+          <form class="footer-form" id="newsletter-form" novalidate style="margin-top:var(--sp-medium)">
+            <input class="footer-input" type="email" id="newsletter-email" placeholder="Enter your email" aria-label="Email address" required>
+            <button class="primary-button" type="submit" aria-label="Subscribe">
+              <span class="button-bg-color-shape" aria-hidden="true"></span>
+              <span class="primary-button-text">Subscribe</span>
+              <span class="primary-button-icon"><span class="button-icon-wrapper" id="news-arrow"></span></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="site-footer"></div>
@@ -116,6 +134,7 @@
     document.getElementById("pin-icon").innerHTML = ABS.icons.pin;
     document.getElementById("submit-arrow").innerHTML = ABS.icons.arrow;
     document.getElementById("wa-arrow").innerHTML = ABS.icons.arrow;
+    document.getElementById("news-arrow").innerHTML = ABS.icons.arrow;
     document.getElementById("social-row").innerHTML =
       '<a class="single-social-icon" href="' + SITE.instagram + '" target="_blank" rel="noopener" aria-label="Instagram">' + ABS.icons.instagram + '</a>' +
       '<a class="single-social-icon" href="' + SITE.youtube + '" target="_blank" rel="noopener" aria-label="YouTube">' + ABS.icons.youtube + '</a>' +

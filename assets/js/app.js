@@ -66,7 +66,8 @@
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    level: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16M6 20V9l6-5 6 5v11" stroke-linejoin="round"/></svg>'
+    level: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16M6 20V9l6-5 6 5v11" stroke-linejoin="round"/></svg>',
+    whatsapp: '<svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>'
   };
   window.ABS.icons = ICONS;
 
@@ -80,6 +81,71 @@
       '</span></span></a>';
   }
   window.ABS.arrowBtn = arrowBtn;
+
+  /* Responsive picture helper: AVIF first, WebP fallback. Keeps `img` semantics
+     so existing CSS selectors (`.foo img`) still apply. */
+  window.ABS.pic = function (src, alt, cls, loading) {
+    const avif = src.replace(/\.webp$/, ".avif");
+    const a = alt ? ' alt="' + esc(alt) + '"' : ' alt=""';
+    const c = cls ? ' class="' + cls + '"' : '';
+    const l = loading ? ' loading="' + loading + '"' : '';
+    return '<picture><source type="image/avif" srcset="' + avif + '">' +
+      '<img src="' + src + '"' + a + c + l + ' decoding="async"></picture>';
+  };
+
+  /* ---------- WhatsApp (global floating widget) ----------
+     Number + message verified against SITE.whatsapp (+91 7875064860).
+     WHATSAPP_LINK must stay byte-identical to the link encoded in
+     assets/img/whatsapp-qr.png. */
+  const WHATSAPP_MESSAGE = "Hello Art Bhagyashree Studio, I would like to make an enquiry about your artwork, rangoli commissions or workshops.";
+  const WHATSAPP_LINK = "https://wa.me/917875064860?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+
+  function renderWhatsAppWidget() {
+    if (document.getElementById("wa-widget")) return;
+    const host = document.createElement("div");
+    host.id = "wa-widget";
+    host.className = "wa-widget";
+    host.setAttribute("aria-label", "WhatsApp");
+    host.innerHTML =
+      '<button class="wa-fab" id="wa-fab" type="button" aria-label="Open WhatsApp enquiry" aria-expanded="false" aria-controls="wa-popup">' +
+        ICONS.whatsapp +
+      '</button>' +
+      '<div class="wa-popup" id="wa-popup" role="dialog" aria-modal="true" aria-labelledby="wa-popup-title">' +
+        '<div class="wa-popup-head">' +
+          '<span class="wa-popup-title" id="wa-popup-title">Chat with the Studio</span>' +
+          '<button class="wa-popup-close" id="wa-popup-close" type="button" aria-label="Close WhatsApp popup">' + ICONS.close + '</button>' +
+        '</div>' +
+        '<div class="wa-popup-body">' +
+          '<a class="wa-cta primary-button" id="wa-open" href="' + WHATSAPP_LINK + '" target="_blank" rel="noopener">' +
+            '<span class="button-bg-color-shape" aria-hidden="true"></span>' +
+            '<span class="primary-button-text">Start WhatsApp Enquiry</span>' +
+            '<span class="primary-button-icon"><span class="button-icon-wrapper">' + ICONS.arrow + '</span></span>' +
+          '</a>' +
+          '<div class="wa-qr-block">' +
+            '<img class="wa-qr" src="assets/img/whatsapp-qr.png" alt="Scan to connect on WhatsApp" width="160" height="160" loading="lazy" decoding="async">' +
+            '<p class="wa-qr-instruction">Scan to Connect on WhatsApp</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(host);
+  }
+
+  function initWhatsApp() {
+    const fab = document.getElementById("wa-fab");
+    const popup = document.getElementById("wa-popup");
+    if (!fab || !popup) return;
+    const open = () => { popup.classList.add("open"); fab.setAttribute("aria-expanded", "true"); const c = popup.querySelector(".wa-popup-close"); if (c) c.focus(); };
+    const close = () => { popup.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); fab.focus(); };
+    fab.addEventListener("click", () => { popup.classList.contains("open") ? close() : open(); });
+    const closeBtn = document.getElementById("wa-popup-close");
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    document.addEventListener("click", (e) => {
+      if (popup.classList.contains("open") && !popup.contains(e.target) && !fab.contains(e.target)) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && popup.classList.contains("open")) close();
+    });
+  }
 
   /* ---------- cart ---------- */
   function getCart() { return read(LS.cart, []); }
@@ -156,10 +222,10 @@
   /* Primary items — the six top-level destinations (bhagya_09 spec). */
   const MENU = [
     { t: "HOME", h: "index.html" },
+    { t: "ABOUT", h: "about.html" },
     { t: "PORTFOLIO", h: "portfolio.html" },
     { t: "LAKE COLOURS", h: "lake-colours.html" },
     { t: "TUTORIALS", h: "tutorials.html" },
-    { t: "ABOUT", h: "about.html" },
     { t: "CONTACT", h: "contact.html" }
   ];
 
@@ -297,20 +363,6 @@
       '<div class="footer-section">' +
         '<div class="container">' +
           '<div class="footer-content-wrapper">' +
-            '<div class="footer-top-content">' +
-              '<div class="footer-title-pg">' +
-                '<div class="footer-title" style="margin-top:8px">Get the Latest Art Updates</div>' +
-                '<p class="footer-pg">Subscribe to receive updates on new artwork, tutorials and studio news.</p>' +
-              '</div>' +
-              '<form class="footer-form" id="newsletter-form" novalidate>' +
-                '<input class="footer-input" type="email" id="newsletter-email" placeholder="Enter your email" aria-label="Email address" required>' +
-                '<button class="primary-button" type="submit" aria-label="Subscribe">' +
-                  '<span class="button-bg-color-shape" aria-hidden="true"></span>' +
-                  '<span class="primary-button-text">Subscribe</span>' +
-                  '<span class="primary-button-icon"><span class="button-icon-wrapper">' + ICONS.arrow + '</span></span>' +
-                '</button>' +
-              '</form>' +
-            '</div>' +
             '<div class="footer-bottom-content">' +
               '<div class="footer-logo-paragraph">' +
                 '<a class="footer-logo" href="index.html" aria-label="' + esc(LOGO_ALT) + ' — home">' +
@@ -333,12 +385,14 @@
                 '<div class="map-mail"><span style="color:var(--theme-color-01)">' + ICONS.pin + '</span><span class="mail-number" style="color:var(--neutral-03);font-size:14px">' + esc(SITE.location) + '</span></div>' +
                 '<div class="map-mail"><span style="color:var(--theme-color-01)">' + ICONS.mail + '</span><span class="mail-number"><a href="mailto:' + SITE.email + '">' + esc(SITE.email) + '</a></span></div>' +
                 '<div class="map-mail"><span style="color:var(--theme-color-01)">' + ICONS.phone + '</span><span class="mail-number"><a href="tel:' + SITE.phoneHref + '">' + esc(SITE.phone) + '</a></span></div>' +
+                '<div class="map-mail"><span style="color:var(--theme-color-01)">' + ICONS.whatsapp + '</span><span class="mail-number"><a href="' + SITE.whatsapp + '" target="_blank" rel="noopener">WhatsApp · ' + esc(SITE.phone) + '</a></span></div>' +
               '</div>' +
               '<div class="working-hours">' +
                 '<div class="footer-menu-heading">Follow</div>' +
                 '<div class="footer-social-icon-list">' +
                   '<a class="single-social-icon" href="' + SITE.instagram + '" target="_blank" rel="noopener" aria-label="Instagram">' + ICONS.instagram + '</a>' +
                   '<a class="single-social-icon" href="' + SITE.youtube + '" target="_blank" rel="noopener" aria-label="YouTube">' + ICONS.youtube + '</a>' +
+                  '<a class="single-social-icon" href="' + SITE.whatsapp + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ICONS.whatsapp + '</a>' +
                   '<a class="single-social-icon" href="mailto:' + SITE.email + '" aria-label="Email">' + ICONS.mail + '</a>' +
                 '</div>' +
               '</div>' +
@@ -443,11 +497,17 @@
   window.ABS.buildTicker = function (list, targetSel) {
     const target = $(targetSel);
     if (!target) return;
-    const imgs = list.map((a) =>
-      '<div class="hero-ticker-img"><img src="' + a.img + '" alt="' + esc(a.title) + ' — ' + esc(a.cat) + '" loading="eager"></div>'
-    ).join("");
+    const make = function (lazyAll) {
+      return list.map(function (a, i) {
+        const load = (!lazyAll && i < 3) ? "eager" : "lazy";
+        return '<div class="hero-ticker-img">' + ABS.pic(a.img, a.title + " — " + a.cat, null, load) + '</div>';
+      }).join("");
+    };
     target.innerHTML =
-      '<div class="hero-ticker-track"><div class="hero-ticker-image-list">' + imgs + "</div><div class=\"hero-ticker-image-list\" aria-hidden=\"true\">" + imgs + "</div></div>";
+      '<div class="hero-ticker-track">' +
+        '<div class="hero-ticker-image-list">' + make(false) + '</div>' +
+        '<div class="hero-ticker-image-list" aria-hidden="true">' + make(true) + '</div>' +
+      '</div>';
   };
 
   /* ---------- portfolio slider build ---------- */
@@ -458,7 +518,7 @@
     if (!track) { track = document.createElement("div"); track.className = "pc-track"; target.appendChild(track); }
     track.innerHTML = slides.map((s) =>
       '<div class="pc-slide"><a class="collection-card" href="' + (s.href || "portfolio.html") + '">' +
-        '<img src="' + s.img + '" alt="' + esc(s.title) + '" loading="lazy">' +
+        ABS.pic(s.img, s.title, null, "lazy") +
         '<div class="linear-color"></div>' +
         '<div class="permanent-collection-title-date">' +
           '<div class="permanent-collection-title">' + esc(s.title) + '</div>' +
@@ -526,7 +586,7 @@
     target.innerHTML = list.map((a) =>
       '<a class="showcase-card reveal" data-work="' + esc(a.cat) + '" href="' + (opts.itemHref || "portfolio.html") + '" title="' + esc(a.title) + '">' +
         '<div class="showcase-image-wrapper ' + (opts.variant || "") + '">' +
-          '<img src="' + a.img + '" alt="' + esc(a.title) + ' — ' + esc(a.cat) + ' rangoli by Bhagyashree" loading="lazy">' +
+          ABS.pic(a.img, a.title + " — " + a.cat + " rangoli by Bhagyashree", null, "lazy") +
         '</div>' +
         '<div class="showcase-card-bottom-content">' +
           '<span class="showcase-card-tag">' + esc(a.cat) + '</span>' +
@@ -550,7 +610,7 @@
       '<div class="collection-item">' +
         '<a class="event-card tutorial-card" href="tutorial.html?id=' + esc(t.id) + '">' +
           '<div class="event-image-wrapper">' +
-            '<img class="event-image" src="' + t.cover + '" alt="' + esc(t.title) + '" loading="lazy">' +
+            ABS.pic(t.cover, t.title, "event-image", "lazy") +
             '<span class="event-card-tag">' + esc(t.category) + '</span>' +
             (owned ? "" : '<span class="lock-badge" aria-hidden="true">' + ICONS.lock + '</span>') +
           '</div>' +
@@ -605,11 +665,13 @@
   function boot() {
     renderHeader();
     renderFooter();
+    renderWhatsAppWidget();
     initMenu();
     initDropdown();
     initHeaderScroll();
     initNewsletter();
     initReveal();
+    initWhatsApp();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -1268,19 +1268,11 @@ textarea.form-input { min-height: 130px; resize: vertical; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
-.reveal.in { opacity: 1; transform: none; }
+.reveal { } /* bhagya_16: reveal opacity-hiding removed — content always visible */
 /* Section wrappers fade in from the FIRST paint (no visible→hidden flash) and
    reveal once via IntersectionObserver. Opacity-only so it never doubles the
    cards' own translate. */
-:is(.exhibition-content-wrapper,.permanent-collection-content-wrapper,.showcase-content-wrapper,.about-content-wrapper,.testimonials-content-wrapper,.events-content-wrapper,.cta-content-wrapper,.footer-content-wrapper) {
-  opacity: 0;
-  transition: opacity 0.8s ease;
-  will-change: opacity;
-}
-:is(.exhibition-content-wrapper,.permanent-collection-content-wrapper,.showcase-content-wrapper,.about-content-wrapper,.testimonials-content-wrapper,.events-content-wrapper,.cta-content-wrapper,.footer-content-wrapper).in {
-  opacity: 1;
-}
+/* bhagya_16: section-wrapper opacity-hiding removed */
 
 /* ==========================================================================
    RESPONSIVE — mirrors reference breakpoints
@@ -1635,22 +1627,7 @@ body::before {
   position: relative;
 }
 
-/* soft pigment hairline separating light sections */
-.exhibitions-section::after,
-.permanent-collection-section::after,
-.upcoming-event-section::after,
-.testimonials-section::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(1200px, 88%);
-  height: 1px;
-  transform: translateX(-50%);
-  background-image: var(--ab-grad-line);
-  opacity: .22;
-  pointer-events: none;
-}
+/* bhagya_16: section gradient hairlines removed */
 
 /* ---------- 3 · Type accents ---------- */
 .tag-line {
@@ -1755,14 +1732,7 @@ body::before {
   background-color: rgba(255, 250, 242, .88);
   box-shadow: 0 14px 34px -26px rgba(43, 10, 18, .40), 0 1px 0 rgba(214, 36, 143, .06);
 }
-.navbar::after {
-  content: "";
-  display: block;
-  height: 1px;
-  width: 100%;
-  background-image: var(--ab-grad-line);
-  opacity: .35;
-}
+/* bhagya_16: navbar gradient line removed */
 .nav-menu-link::after,
 .nav-dropdown-toggle::after {
   height: 2px;
@@ -1941,11 +1911,10 @@ body::before {
   background-color: var(--ab-canvas-warm);
   background-image:
     radial-gradient(720px 360px at 6% 0%, rgba(214,36,143,.08), transparent 66%),
-    radial-gradient(680px 340px at 94% 6%, rgba(34,184,214,.08), transparent 68%),
-    var(--ab-grad-line);
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-size: auto, auto, 100% 2px;
-  background-position: 0 0, 100% 0, 0 0;
+    radial-gradient(680px 340px at 94% 6%, rgba(34,184,214,.08), transparent 68%);
+  background-repeat: no-repeat, no-repeat;
+  background-size: auto, auto;
+  background-position: 0 0, 100% 0;
 }
 .footer-menu-heading { color: var(--ab-crimson); }
 .footer-logo-mark { filter: none; }
@@ -2215,3 +2184,146 @@ body::before {
 @media screen and (max-width: 479px) {
   .primary-button { white-space: normal; max-width: 100%; text-align: center; }
 }
+
+/* ==========================================================================
+   GLOBAL WHATSAPP WIDGET (floating button + popup + QR)
+   ========================================================================== */
+.wa-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 940;             /* above content + header, below the full-screen menu (950) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.wa-fab {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 14px 30px -12px rgba(20, 150, 80, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.wa-fab svg { width: 30px; height: 30px; }
+.wa-fab:hover { transform: scale(1.06); background: #1fc158; }
+.wa-fab:focus-visible { outline: 2px solid var(--theme-color-01); outline-offset: 2px; }
+
+.wa-popup {
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  background: var(--neutral-01);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-large);
+  box-shadow: 0 30px 70px -30px rgba(43, 10, 18, 0.5);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+.wa-popup.open { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
+.wa-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-card);
+  background: var(--neutral-02);
+}
+.wa-popup-title { font-family: var(--font-heading); font-size: 16px; color: var(--neutral-04); }
+.wa-popup-close {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-03);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.wa-popup-close:hover { background: rgba(46, 2, 6, 0.06); color: var(--neutral-04); }
+.wa-popup-close svg { width: 15px; height: 15px; }
+.wa-popup-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.wa-cta { width: 100%; justify-content: center; }
+.wa-qr-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-medium);
+  background: var(--neutral-02);
+}
+.wa-qr { width: 160px; height: 160px; max-width: 100%; display: block; }
+.wa-qr-instruction { font-size: 13px; color: var(--neutral-03); text-align: center; line-height: 1.4; }
+
+/* give the footer a little bottom clearance so the FAB never covers links */
+@media screen and (max-width: 767px) {
+  .footer-section { padding-bottom: 92px; }
+}
+@media screen and (max-width: 479px) {
+  .wa-widget { right: 14px; bottom: 16px; }
+  .wa-fab { width: 52px; height: 52px; }
+  .wa-fab svg { width: 27px; height: 27px; }
+  .wa-popup { width: 288px; bottom: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab, .wa-popup { transition: none; }
+}
+
+/* ==========================================================================
+   bhagya_15 — performance + artwork-crop fixes
+   ========================================================================== */
+/* Reserve ticker height before JS injects images (kills the ~0.95 CLS) */
+.hero-ticker { min-height: 800px; }
+/* Bias portraits toward the top so faces/subjects stay visible in the ticker */
+.hero-ticker-img img { object-position: center 30%; }
+
+/* World Records cards: show the COMPLETE artwork (portraits were ~100% cropped) */
+.world-record-image { background: var(--neutral-02); }
+.world-record-image img { object-fit: contain; }
+
+/* Featured row-2 (2-up): portraits were ~80% cropped — contain keeps full artwork */
+.collection-item-4 .exhibition-image-wrapper { background: var(--neutral-02); }
+.collection-item-4 .exhibition-image-wrapper img { object-fit: contain; }
+
+@media screen and (max-width: 479px) {
+  .hero-ticker { min-height: 400px; }
+}
+
+/* ---------- Newsletter (Contact page only) ---------- */
+.newsletter-section { padding: 0 var(--pad-container) var(--pad-section-xl); }
+.newsletter-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--sp-extra-large);
+  background: var(--neutral-01);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-large);
+  text-align: center;
+}
+.newsletter-card .footer-form { justify-content: center; flex-wrap: wrap; }
+@media screen and (max-width: 479px) {
+  .newsletter-card .footer-form { flex-direction: column; }
+  .newsletter-card .footer-input { width: 100%; min-width: 0; }
+}
+
+/* Responsive <picture> — keep child <img> in normal flow so existing
+   `.wrapper img` sizing/positioning rules still resolve correctly */
+picture { display: contents; }
